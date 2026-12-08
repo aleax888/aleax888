@@ -5,7 +5,9 @@
 
 <!-- Name -->
 <p align="center">
-  <img src="assets/logo-round.svg" width="90" alt="Alex Maglio personal logo" />
+  <a href="https://portfolio.alex-maglio-neyra-herrada.workers.dev/">
+  <img src="assets/logo-round.svg" width="135" alt="Alex personal logo" />
+  </a>
 </p>
 <h1 align="center">Hi, I am Alex 👋</h1>
 
@@ -108,4 +110,3 @@ I like exploring what I can create with AI, too.
 <p align="center">
   <img src="assets/lowpoly_misti.svg" alt="Misti" />
 </p>
-<p align="center"> <i>Built from Arequipa, shipped to the world 🌎</i> </p>
