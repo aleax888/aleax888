@@ -26,7 +26,23 @@ I like exploring what I can create with AI, too.
 <!-- tech stack -->
 <h3 align="center">Tech I use</h3>
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=flutter,sqlite,firebase,django,fastapi,aws,postgres,git,github,bash,postman" />
+  <img src="https://img.shields.io/badge/Flutter-1E202C?style=for-the-badge&logo=flutter&logoColor=54C5F8" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Python-1E202C?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-1E202C?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Django-1E202C?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
+  <img src="https://img.shields.io/badge/Git-1E202C?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-1E202C?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Codex-1E202C?style=for-the-badge&logo=openai&logoColor=FFFFFF" alt="Codex" />
+  <img src="https://img.shields.io/badge/Claude%20Code-1E202C?style=for-the-badge&logo=anthropic&logoColor=D4A373" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/Bash-1E202C?style=for-the-badge&logo=gnubash&logoColor=FFFFFF" alt="Bash" />
+  <img src="https://img.shields.io/badge/Linux-1E202C?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux" />
+</p>
+
+---
+
+<h3 align="center">Tech I’ve worked with</h3>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,sqlite,firebase,django,fastapi,py,aws,postgres,git,github,bash,postman,docker,html,css,js,ts,react,nextjs,nodejs,express,tailwind,bootstrap,materialui,redux,graphql,php,laravel,flask,mysql,mongodb,redis,supabase,cloudflare,azure,gcp,vercel,linux,ubuntu,debian,arch,windows,powershell,gitlab,githubactions,kubernetes,kafka,dynamodb,nginx,c,cpp,cs,java,kotlin,swift,rust,matlab,arduino,raspberrypi,unity,godot,unreal,blender,figma,vscode,visualstudio,idea,pycharm,androidstudio,neovim,vim,sublime,emacs,selenium,npm,pnpm,gradle,cmake,d3,opencv,tensorflow,pytorch,anaconda,notion,md,regex,stackoverflow,wordpress,htmx&perline=15" alt="Technologies I’ve worked with" />
 </p>
 
 ---
