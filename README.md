@@ -3,23 +3,14 @@
   <img src="assets/banner.svg" alt="Alex Maglio Neyra Herrada banner" />
 </p>
 
-<!-- Name -->
-<p align="center">
-  <a href="https://portfolio.alex-maglio-neyra-herrada.workers.dev/">
-  <img src="assets/logo-round.svg" width="135" alt="Alex personal logo" />
-  </a>
-</p>
-<h1 align="center">Hi, I am Alex 👋</h1>
+---
 
-<!-- Some info -->
-<h5 align="center">BACKEND & MOBILE · PERÚ (UTC-5)</h5>
+<!-- Personal info and logo -->
+<h1 align="left">Hi, I’m Alex 👋</h1>
+<h5 align="left">BACKEND &amp; MOBILE · PERÚ (UTC-5)</h5>
 
-<p align="center">
-I build mobile apps and backends, follow interesting ideas, and learn whatever the next challenge needs.
-</p>
-<p align="center">
-I like exploring what I can create with AI, too. 
-</p>
+<img align="right" src="assets/logo-round.svg" width="150" alt="Alex logo" />
+<p align="left">I’m a software enthusiast who enjoys building mobile apps and backends, learning how things work, and exploring new ideas. I’m passionate about open source and Linux, and I like experimenting with tools and sharing what I learn along the way.</p>
 
 ---
 
@@ -30,6 +21,7 @@ I like exploring what I can create with AI, too.
   <img src="https://img.shields.io/badge/Python-1E202C?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
   <img src="https://img.shields.io/badge/FastAPI-1E202C?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Django-1E202C?style=for-the-badge&logo=django&logoColor=44B78B" alt="Django" />
+  <img src="https://img.shields.io/badge/C%2B%2B-1E202C?style=for-the-badge&logo=cplusplus&logoColor=00599C" alt="C++" />
   <img src="https://img.shields.io/badge/Git-1E202C?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
   <img src="https://img.shields.io/badge/GitHub-1E202C?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
   <img src="https://img.shields.io/badge/Codex-1E202C?style=for-the-badge&logo=openai&logoColor=FFFFFF" alt="Codex" />
