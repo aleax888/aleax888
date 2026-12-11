@@ -1,7 +1,8 @@
 """Thin client for the GitHub GraphQL API used by the project."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -73,3 +74,23 @@ class GitHubClient:
             results[year] = data["user"]["contributionsCollection"]
 
         return results
+
+    def get_recent_commits_by_day(self, username: str, days: int = 30) -> dict[str, int]:
+        """Returns daily commit counts across the rolling window, grouped by date."""
+        end = datetime.now(timezone.utc)
+        start = (end.date() - timedelta(days=days - 1)).isoformat() + "T00:00:00Z"
+        data = self._graphql(
+            queries.RECENT_COMMITS_QUERY,
+            {
+                "login": username,
+                "from": start,
+                "to": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            },
+        )
+        repositories = data["user"]["contributionsCollection"]["commitContributionsByRepository"]
+        counts: Counter[str] = Counter()
+        for repository in repositories:
+            for contribution in repository["contributions"]["nodes"]:
+                date = contribution["occurredAt"][:10]
+                counts[date] += contribution["commitCount"]
+        return dict(counts)

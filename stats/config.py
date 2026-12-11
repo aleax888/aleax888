@@ -21,10 +21,6 @@ class Config:
     def assets_dir(self) -> Path:
         return self.root / "assets"
 
-    @property
-    def templates_dir(self) -> Path:
-        return self.root / "stats" / "templates"
-
     @classmethod
     def from_env(cls, root: Path) -> "Config":
         """Loads the .env file located in `root` and validates that the keys exist.

@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 WEEKDAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS_FULL_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
 class StatsAggregator:
@@ -112,15 +113,21 @@ class StatsAggregator:
         date = datetime.strptime(top["date"], "%Y-%m-%d")
         return {
             "date": top["date"],
-            "commits": top["contributionCount"],
+            "contributions": top["contributionCount"],
             "date_label": f"{date.day} {MONTHS_EN[date.month - 1]} {date.year}",
         }
 
     # -- Final assembly -------------------------------------------------------
 
-    def build(self, user: dict, repos: list[dict], contributions_by_year: dict[int, dict]) -> dict:
-        """Returns the stats dictionary (without the pixel chart layout; that is
-        added separately by ChartLayoutBuilder)."""
+    def build(
+        self,
+        user: dict,
+        repos: list[dict],
+        contributions_by_year: dict[int, dict],
+        recent_commits_by_day: dict[str, int] | None = None,
+    ) -> dict:
+        """Return the shared statistics snapshot used by all five widgets."""
+        now = datetime.now(timezone.utc)
         commits_by_year = {
             # Includes private commits visible to the token. Restricted
             # contributions can also be issues or PRs, so are not commit counts.
@@ -132,7 +139,7 @@ class StatsAggregator:
         issues = sum(d["totalIssueContributions"] for d in contributions_by_year.values())
         reviews = sum(d["totalPullRequestReviewContributions"] for d in contributions_by_year.values())
 
-        best_year, best_year_commits = max(commits_by_year.items(), key=lambda kv: kv[1])
+        best_year, best_year_commits = max(commits_by_year.items(), key=lambda kv: kv[1], default=(now.year, 0))
 
         active_repos = [r for r in repos if not r["isArchived"]]
         total_stars = sum(r["stargazerCount"] for r in repos)
@@ -141,15 +148,26 @@ class StatsAggregator:
 
         days = self.flatten_calendar_days(contributions_by_year)
         created_at = datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00"))
-        account_age_days = (datetime.now(timezone.utc) - created_at).days
+        account_age_days = (now - created_at).days
 
         top_languages = self.aggregate_languages(repos)
+        recent_end = now.date()
+        recent_start = recent_end - timedelta(days=29)
+        recent_counts = recent_commits_by_day or {}
+        recent_daily_commits = [
+            {
+                "date": (recent_start + timedelta(days=offset)).isoformat(),
+                "count": int(recent_counts.get((recent_start + timedelta(days=offset)).isoformat(), 0)),
+            }
+            for offset in range(30)
+        ]
 
         return {
             # Profile
             "username": user["login"],
             "name": user["name"] or user["login"],
-            "updated": datetime.now().strftime("%Y-%m-%d"),
+            "updated": now.strftime("%Y-%m-%d"),
+            "updated_full": f"{MONTHS_FULL_EN[now.month - 1]} {now.day}, {now.year}",
             "account_created": user["createdAt"][:10],
             "account_age_years": round(account_age_days / 365, 1),
             "followers": user["followers"]["totalCount"],
@@ -168,15 +186,18 @@ class StatsAggregator:
             # Commits by year
             "commits_total": commits_total,
             "commits_by_year": commits_by_year,           # {2022: 340, 2023: 890, ...}
-            "commits_this_year": commits_by_year.get(datetime.now().year, 0),
+            "commits_this_year": commits_by_year.get(now.year, 0),
             "best_year": {"year": best_year, "commits": best_year_commits},
+            "recent_daily_commits": recent_daily_commits,
+            "recent_window_start": recent_start.isoformat(),
+            "recent_window_end": recent_end.isoformat(),
 
             # Activity
             "pull_requests": pull_requests,
             "issues": issues,
             "code_reviews": reviews,
 
-            # Languages (the bar layout is added by ChartLayoutBuilder)
+            # Languages
             "top_languages": top_languages,                # [{"name","percent","color"}, ...]
 
             # Fun facts

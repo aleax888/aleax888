@@ -1,7 +1,6 @@
-"""Pure geometry for the SVG: converts stats into x/y/width/height coordinates.
+"""Legacy geometry helpers for the previous single-card chart layout.
 
-It does not touch the network or the template, only math. The constants must
-match the coordinates used in assets/github_stats.svg.template.
+The five current widgets calculate their own SVG geometry in widget_templates.
 """
 from __future__ import annotations
 

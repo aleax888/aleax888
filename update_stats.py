@@ -1,6 +1,6 @@
 """
-Generates GitHub statistics (commits per year, languages, repos, and fun
-facts) and renders them in an SVG template.
+Generates GitHub statistics (commits, languages, account totals, and activity
+highlights) and renders them across five SVG widgets.
 
 Requires in the .env:
     GITHUB_USERNAME=your_username
@@ -19,7 +19,6 @@ rendering).
 from pathlib import Path
 
 from stats.aggregator import StatsAggregator
-from stats.chart_layout import ChartLayoutBuilder
 from stats.config import Config
 from stats.github_client import GitHubClient
 from stats.renderer import SvgRenderer
@@ -32,26 +31,23 @@ def main() -> None:
     client = GitHubClient(config.token)
     aggregator = StatsAggregator()
 
-    print(f"Fetching GitHub data for @{config.username}…")
+    print(f"Fetching GitHub data for @{config.username}...")
 
     user = client.get_user_overview(config.username)
     repos = client.get_all_repositories(config.username)
+    recent_commits_by_day = client.get_recent_commits_by_day(config.username)
 
     created_year = int(user["createdAt"][:4])
     contributions_by_year = client.get_contributions_by_year(config.username, created_year)
 
-    stats = aggregator.build(user, repos, contributions_by_year)
-    stats["commits_chart"] = ChartLayoutBuilder.build_commits_chart(
-        stats["commits_by_year"], stats["best_year"]["year"]
-    )
-    stats["language_bars"] = ChartLayoutBuilder.build_language_bars(stats["top_languages"])
+    stats = aggregator.build(user, repos, contributions_by_year, recent_commits_by_day)
 
-    renderer = SvgRenderer(config.assets_dir, config.templates_dir)
-    renderer.render(stats)
+    renderer = SvgRenderer(config.assets_dir)
+    rendered = renderer.render(stats)
 
     print(
-        f"✅ github_stats.svg updated: {stats['commits_total']} commits, "
-        f"{stats['repositories']} repos, {len(stats['top_languages'])} languages."
+        f"Updated {len(rendered)} GitHub stats SVGs: {stats['commits_total']} commits, "
+        f"{stats['repositories']} repositories, {len(stats['top_languages'])} languages."
     )
 
 

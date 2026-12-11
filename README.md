@@ -3,14 +3,23 @@
   <img src="assets/banner.svg" alt="Alex Maglio Neyra Herrada banner" />
 </p>
 
----
-
 <!-- Personal info and logo -->
 <h1 align="left">Hi, I’m Alex 👋</h1>
 <h5 align="left">BACKEND &amp; MOBILE · PERÚ (UTC-5)</h5>
+<img align="right" src="assets/logo-round.svg" style="margin: 10px;" width="100" alt="Alex logo"
+/>
+<p align="left"> I am a software enthusiast who enjoys building mobile apps and backends, learning how things work, and exploring new ideas. I am passionate about open source and Linux, and I enjoy following the work and ideas of people like Richard Stallman and Linus Torvalds. I am naturally curious, always looking to learn something new, and happy to share what I discover along the way. </p>
 
-<img align="right" src="assets/logo-round.svg" width="150" alt="Alex logo" />
-<p align="left">I’m a software enthusiast who enjoys building mobile apps and backends, learning how things work, and exploring new ideas. I’m passionate about open source and Linux, and I like experimenting with tools and sharing what I learn along the way.</p>
+<br clear="right" />
+
+---
+
+<p align="center">
+  <img src="assets/build-celebration.gif" width="280" alt="A football coach powering up into a Super Saiyan in celebration" />
+</p>
+<p align="center">
+  <i>Me when the project finally works after “one small change”.</i>
+</p>
 
 ---
 
@@ -94,27 +103,28 @@
   <img src="assets/bug-feature.svg" alt="Dear QA, It is not a bug. It is a feature." />
 </p>
 
-
 ---
 
 <!-- github stats -->
 <p align="center">
-  <img src="assets/github_stats.svg" alt="GitHub statistics: commits, repositories, and most used languages" />
-</p>
-
----
-
-<!-- a little personality -->
-<p align="center">
-  <img src="assets/build-celebration.gif" width="280" alt="A football coach powering up into a Super Saiyan in celebration" />
+  <img src="assets/github_commits.svg" alt="GitHub commits by year" />
 </p>
 <p align="center">
-  <i>Me when the project finally works after “one small change”.</i>
+  <img src="assets/github_recent_commits.svg" alt="GitHub commits during the last 30 days" />
+</p>
+<p align="center">
+  <img src="assets/github_highlights.svg" alt="GitHub activity highlights" />
+</p>
+<p align="center">
+  <img src="assets/github_languages.svg" alt="Most used programming languages" />
+</p>
+<p align="center">
+  <img src="assets/github_account.svg" alt="GitHub account overview: repositories, stars, and followers" />
 </p>
 
 ---
 
 <!-- close image -->
 <p align="center">
-  <img src="assets/lowpoly_misti.svg" alt="Misti" />
+  <img src="assets/tech_lowpoly_misti.svg" alt="Misti" />
 </p>

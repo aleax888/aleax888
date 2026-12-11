@@ -71,3 +71,20 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }
 """
+
+RECENT_COMMITS_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions(first: 100) {
+          nodes {
+            occurredAt
+            commitCount
+          }
+        }
+      }
+    }
+  }
+}
+"""

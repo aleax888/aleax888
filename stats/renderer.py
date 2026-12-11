@@ -1,21 +1,30 @@
-"""SVG template rendering with Jinja2."""
+"""Renders the five GitHub statistics SVG widgets."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader
+from . import widget_templates
 
 
 class SvgRenderer:
-    """Loads the template once and renders it against the stats dictionary."""
+    """Renders each widget template with the shared statistics snapshot."""
 
-    def __init__(self, assets_dir: Path, template_dir: Path, template_name: str = "github_stats.svg.template"):
+    WIDGETS = (
+        ("github_commits.svg", widget_templates.commits),
+        ("github_recent_commits.svg", widget_templates.recent),
+        ("github_highlights.svg", widget_templates.highlights),
+        ("github_languages.svg", widget_templates.languages),
+        ("github_account.svg", widget_templates.account),
+    )
+
+    def __init__(self, assets_dir: Path):
         self._assets_dir = assets_dir
-        env = Environment(loader=FileSystemLoader(template_dir))
-        self._template = env.get_template(template_name)
 
-    def render(self, stats: dict, output_name: str = "github_stats.svg") -> Path:
-        svg = self._template.render(**stats)
-        output_path = self._assets_dir / output_name
-        output_path.write_text(svg, encoding="utf-8")
-        return output_path
+    def render(self, stats: dict) -> list[Path]:
+        """Render every SVG, returning the generated asset paths."""
+        rendered = []
+        for output_name, template in self.WIDGETS:
+            output_path = self._assets_dir / output_name
+            output_path.write_text(template(stats), encoding="utf-8")
+            rendered.append(output_path)
+        return rendered
